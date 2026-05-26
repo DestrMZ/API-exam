@@ -1,0 +1,18 @@
+Запуск backend
+
+Основная инструкция находится в README.md.
+
+Кратко:
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+docker compose up -d postgres
+alembic upgrade head
+python -m app.scripts.seed
+uvicorn app.main:app --reload
+
+Swagger:
+http://localhost:8000/docs
+
+React frontend должен работать с JSON API под префиксом /api.

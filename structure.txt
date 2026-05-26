@@ -1,0 +1,19 @@
+Путь                         Назначение
+
+app/main.py                  FastAPI app, CORS, SessionMiddleware, /api router
+app/config.py                Настройки окружения
+app/database.py              SQLAlchemy engine/session/Base
+app/models.py                SQLAlchemy модели
+
+app/api/                     JSON endpoints с префиксом /api
+app/schemas/                 Pydantic request/response schemas
+app/services/                Бизнес-логика авторизации, тестов, попыток, результатов
+app/core/                    Security helpers и единый JSON формат ошибок
+app/scripts/seed.py          Тестовый пользователь student/password123 и демо-билет
+
+alembic/                     Миграции БД
+docker-compose.yml           Локальный PostgreSQL для разработки
+FRONTEND_API.md              Контракт для React + TypeScript frontend
+
+
+Frontend работает только через /api JSON endpoints.
